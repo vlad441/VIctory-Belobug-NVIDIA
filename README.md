@@ -89,6 +89,12 @@ You need Windows 10/11 x64, a CPU with AVX2, a Direct3D 12 GPU with shader
 model 6.6 and mesh shaders, Rust (the toolchain is pinned), the MSVC build
 tools, and your own dump of the title.
 
+On Windows 10, run `cargo xtask agility` once before building. Windows 10's
+in-box D3D12 runtime stops at shader model 6.5 and refuses every translated
+pipeline; the command puts Microsoft's D3D12 Agility SDK runtime (a pinned NuGet
+package, its SHA-512 checked) in `target\<profile>\D3D12\`, where `victory.exe`
+and the shader tests load it. Windows 11 needs nothing.
+
 ```powershell
 git clone https://github.com/avatarmanz/VIctory-7900XTX
 cd VIctory-7900XTX

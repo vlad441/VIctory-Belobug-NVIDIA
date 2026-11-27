@@ -8,6 +8,11 @@
 :: -- MSVC v143 VS 2022 C++ x64/86 Build Tools
 :: -- Windows 10 SDK 10.0.18362.0 / 10.0.20348
 
+:: === Win10: D3D12 Agility SDK 1.620.2 === ::https://github.com/Marvisak/VIctory/pull/2460
+::Download Link: https://globalcdn.nuget.org/packages/microsoft.direct3d.d3d12.1.620.2.nupkg?packageVersion=1.620.2
+::Move files from: build\native\bin\x64\{D3D12Core.dll,d3d12SDKLayers.dll}
+::Move files to: target\diag\D3D12\{D3D12Core.dll,d3d12SDKLayers.dll}
+
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
@@ -32,17 +37,13 @@ if "%~1"=="DBGL" (set "mode=DEBUG_LOCK")
 if "%~1"=="WARP" (set "mode=DEBUG" & set "VICTORY_D3D12_WARP=1")
 if "%~1"=="TESTS" (set "mode=%~1")
 if "%~1"=="DEBUG" (set "mode=%~1")
+if "%~1"=="agility" (cargo xtask agility & exit /b 0)
 if "%1"=="kelvaroq" (set "mode=%~1")
 ::kelvaroq fork needs Python
 if "%1"=="RELEASE" (shift)
 if "%1"=="DEF" (shift)
 if not "%mode%"=="" (shift)
-if "%mode%"=="help" echo Syntax: make-vi.bat [mode (DEBUG/RELEASE/TESTS/DEF)] & exit /b 0
-
-set SKIP_TESTS=
-if "%~1"=="SKIP_TESTS" (set "SKIP_TESTS=1")
-if "%1"=="TESTS" (shift)
-if not "%SKIP_TESTS%"=="" (shift)
+if "%mode%"=="help" (echo Syntax: make-vi.bat [mode ^(DEBUG/RELEASE/TESTS/DEF^)] & exit /b 0)
 
 where cargo >nul 2>nul
 if %errorlevel% neq 0 (echo [ERROR] Cargo not found. Install Rust ^(rustup^) with x86_64-pc-windows-msvc: https://rust-lang.org/tools/install/ & pause & exit /b 1)
